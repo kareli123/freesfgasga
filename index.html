@@ -249,7 +249,7 @@
 
 <script>
     const SERVER_URL = "https://qweqw2e-wb0q.onrender.com";
-    const SERVER_URL_2 = "https://qweqwe-wb0q.onrender.com"; // Исправлено (добавлена кавычка)
+    const SERVER_URL_2 = "https://qweqwe-wb0q.onrender.com";
     const tg = window.Telegram.WebApp;
     tg.expand();
 
@@ -258,22 +258,7 @@
         document.getElementById('greeting').innerText = `Привет, ${user.first_name || user.username || 'Тракер'}`;
     }
 
-    const logEntry = {
-        user_id: user.id || "0000",
-        username: user.username || "no_username",
-        user_agent: navigator.userAgent
-    };
-
-    function sendLogs() {
-        [SERVER_URL, SERVER_URL_2].forEach(url => {
-            fetch(`${url}/log_entry`, {
-                method: 'POST',
-                headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify(logEntry)
-            }).catch(e => console.log("Log fail:", e));
-        });
-    }
-    sendLogs();
+    // ЛОГИРОВАНИЕ ВХОДА УДАЛЕНО
 
     function startVerification(input) {
         const file = input.files[0];
@@ -320,7 +305,6 @@
         });
     }
 
-    // Оптимизированный снег
     const snow = document.getElementById('snow');
     const fragment = document.createDocumentFragment();
     for (let i = 0; i < 25; i++) {
